@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Pookie 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(135deg, #ffe6f2, #ffccff);
+      color: #ff0066;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: auto;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      background-color: #ff6699;
+      transform: rotate(-45deg);
+      animation: float 7s linear infinite;
+    }
+    .heart:before,
+    .heart:after {
+      content: "";
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      background-color: #ff6699;
+      border-radius: 50%;
+    }
+    .heart:before { top: -12px; left: 0; }
+    .heart:after { left: 12px; top: 0; }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 90%;
+      width: 600px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 30px;
+      box-shadow: 0 0 30px #ff99cc;
+    }
+
+    .btn {
+      background-color: #ff66cc;
+      border: none;
+      padding: 15px 30px;
+      margin: 20px 10px 0 10px;
+      font-size: 20px;
+      color: white;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .btn:hover { transform: scale(1.1); }
+
+    .slide { 
+      display: none; 
+    }
+    .slide.show { 
+      display: block; 
+    }
+
+    .yay-gif {
+      width: 100%;
+      max-width: 300px;
+      margin-top: 20px;
+      border-radius: 20px;
+      box-shadow: 0px 0px 15px #ff66cc;
+    }
+    .valentine-frame {
+      border: 10px solid #ff66cc;
+      border-radius: 30px;
+      padding: 5px;
+      max-width: 100%;
+      box-shadow: 0 0 25px #ff99cc;
+      margin: 20px auto;
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  for(let i=0; i<30; i++){
+    let heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = 3 + Math.random() * 5 + 's';
+    heart.style.width = 15 + Math.random() * 20 + 'px';
+    heart.style.height = 15 + Math.random() * 20 + 'px';
+    document.body.appendChild(heart);
+  }
+</script>
+
+<div class="container">
+
+  <!-- Slide 1: Intro + Heartfelt message -->
+  <div id="slide1" class="slide show">
+    <h1>💖 Dear Pookie 💖</h1>
+    <p>I have loved you since I was introduced to you, but God gave me the authority to call you my best friend. 🥰</p>
+    <p>I have a little Valentine surprise for you! 💌</p>
+    <img src="6a784008-7932-46a8-9557-efd6d019a931.png" alt="Us" class="valentine-frame">
+    <button class="btn" onclick="nextSlide()">Open 💌</button>
+  </div>
+
+  <!-- Slide 2: Question -->
+  <div id="slide2" class="slide">
+    <h2>Will you be my Valentine… as my best friend? 💖</h2>
+    <button class="btn" onclick="yes()">Yes 💖</button>
+    <button class="btn" onclick="no()">No 😢</button>
+  </div>
+
+  <!-- Slide 3: Yes (GIF celebration) -->
+  <div id="slide3" class="slide">
+    <h2>YAAAAAAYYYYY!!! 🥰💖</h2>
+    <img class="yay-gif" src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Yay!">
+  </div>
+
+  <!-- Slide 4: No -->
+  <div id="slide4" class="slide">
+    <h2>Yes ONLY 😏💖</h2>
+    <button class="btn" onclick="yes()">Ok, YES!</button>
+  </div>
+
+</div>
+
+<script>
+  function showSlide(id) {
+    document.querySelectorAll('.slide').forEach(s => s.classList.remove('show'));
+    document.getElementById(id).classList.add('show');
+  }
+
+  function nextSlide() { showSlide('slide2'); }
+  function yes() { showSlide('slide3'); }
+  function no() { showSlide('slide4'); }
+</script>
+
+</body>
+</html>
